@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CampusConnect | Student Community</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">CampusConnect</div>
+    <div class="user-bar">
+      <span id="welcome">Loading...</span>
+      <button id="logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="menu-title">MENU</div>
+      <nav>
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#feed">Community Feed</a>
+        <a href="#profile">My Profile</a>
+        <a href="#events">Campus Events</a>
+        <a href="#students">Students</a>
+      </nav>
+      <div class="sidebar-note">A community built for students, by students.</div>
+    </aside>
+
+    <main class="content">
+      <section id="dashboard" class="hero">
+        <div class="eyebrow">YOUR CAMPUS. YOUR COMMUNITY.</div>
+        <h1>Dashboard</h1>
+        <p>Connect, collaborate and grow together.</p>
+      </section>
+
+      <section id="feed" class="card">
+        <div class="eyebrow">WHAT'S HAPPENING</div>
+        <h2>Community Feed</h2>
+        <form id="post-form">
+          <textarea id="post-text" rows="3" maxlength="1000" placeholder="Share an update with your campus..."></textarea>
+          <div class="form-actions">
+            <span>Posts are shared with signed-in campus members.</span>
+            <button id="publish-btn" type="submit">Publish post</button>
+          </div>
+        </form>
+        <p id="feed-message" class="message"></p>
+        <div id="posts"></div>
+      </section>
+
+      <section id="profile" class="card">
+        <div class="eyebrow">ACCOUNT</div>
+        <h2>My Profile</h2>
+        <form id="profile-form">
+          <label>Full Name
+            <input id="prof-name" type="text" maxlength="80" required />
+          </label>
+          <label>Department
+            <input id="prof-dept" type="text" maxlength="80" placeholder="e.g. CSE" />
+          </label>
+          <label>Semester
+            <input id="prof-sem" type="text" maxlength="20" placeholder="e.g. 6th" />
+          </label>
+          <label>Bio
+            <textarea id="prof-bio" rows="3" maxlength="300" placeholder="Write a short intro..."></textarea>
+          </label>
+          <div class="form-actions">
+            <span>Saved to your public campus profile.</span>
+            <button id="save-profile-btn" type="submit">Save profile</button>
+          </div>
+        </form>
+        <p id="profile-message" class="message"></p>
+      </section>
+
+      <section id="events" class="card">
+        <div class="eyebrow">CAMPUS LIFE</div>
+        <h2>Campus Events</h2>
+        <form id="event-form">
+          <label>Event Title
+            <input id="event-title" type="text" maxlength="120" placeholder="e.g. Tech Meetup & Coding Jam" required />
+          </label>
+          <div class="form-row">
+            <label>Date / Time
+              <input id="event-date" type="text" maxlength="80" placeholder="e.g. Tomorrow, 4:00 PM" required />
+            </label>
+            <label>Location
+              <input id="event-location" type="text" maxlength="120" placeholder="e.g. Seminar Hall B" required />
+            </label>
+          </div>
+          <label>Description
+            <textarea id="event-desc" rows="2" maxlength="400" placeholder="Short details about the event..."></textarea>
+          </label>
+          <div class="form-actions">
+            <span>Events are shared with signed-in campus members.</span>
+            <button id="create-event-btn" type="submit">Add event</button>
+          </div>
+        </form>
+        <p id="event-message" class="message"></p>
+        <div id="events-list"></div>
+      </section>
+
+      <section id="students" class="card">
+        <div class="eyebrow">DIRECTORY</div>
+        <h2>Students</h2>
+        <p class="empty">Student directory will be added in the next milestone.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
